@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keyder Etkinlik</title>
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* =========================
+   GENEL
+========================= */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
+    padding: 10px 20px;
+
+    color: white;
+    background: linear-gradient(135deg, #4a6f4d, #2f7d36);
+
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+.nav_yazi {
+    font-size: 20px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav_span_yazi {
+    color: orange;
+    font-size: 14px;
+}
+
+/* =========================
+   ANA LAYOUT
+========================= */
+
+.main {
+    display: flex;
+    gap: 20px;
+
+    max-width: 1200px;
+    margin: 0 auto;
+
+    padding: 20px;
+    padding-top: 90px;
+}
+
+/* =========================
+   SOL PANEL
+========================= */
+
+.left {
+    flex: 1;
+    min-width: 280px;
+
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+
+    position: sticky;
+    top: 90px;
+    height: fit-content;
+
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   SAĞ PANEL
+========================= */
+
+.right {
+    flex: 2;
+
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   FORM
+========================= */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input,
+select,
+textarea {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    transition: all 0.25s ease;
+    font-size: 14px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #2f7d36;
+    box-shadow: 0 0 10px rgba(47, 125, 54, 0.25);
+    transform: translateY(-1px);
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+button {
+    padding: 10px;
+    border: none;
+    background: #2f7d36;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #25642b;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(47, 125, 54, 0.35);
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card {
+    display: flex;
+    gap: 12px;
+
+    margin-bottom: 15px;
+    padding: 12px;
+
+    background: white;
+    border-radius: 10px;
+
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: all 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+}
+
+.card img {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.card-info h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.card-info p {
+    margin: 2px 0;
+    font-size: 13px;
+    color: #666;
+}
+
+.btn-group {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.edit-btn {
+    background: #1976d2;
+    color: white;
+    border: none;
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.delete-btn {
+    background: red;
+    color: white;
+    border: none;
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.card-desc {
+    flex: 1;
+    font-size: 13px;
+    color: #444;
+
+    padding-left: 10px;
+    border-left: 1px solid #eee;
+}
+
+/* =========================
+   TYPE COLORS
+========================= */
+
+.dugun { color: #e91e63; }
+.sunnet { color: #2196f3; }
+.yemek { color: #ff9800; }
+.nisan { color: #9c27b0; }
+.dogum { color: #4caf50; }
+
+#sag {
+    color: orange;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+    margin-top:60px;
+    background:#dbe4c2;
+    padding:55px 25px 20px;
+    border-top:1px solid #cfd8bb;
+}
+
+.footer-container{
+    max-width:1200px;
+    margin:auto;
+
+    display:flex;
+    justify-content:space-between;
+    gap:70px;
+    flex-wrap:wrap;
+}
+
+/* SOL */
+
+.footer-brand{
+    flex:1.4;
+    min-width:320px;
+}
+
+.brand-header{
+    display:flex;
+    align-items:center;
+    margin-bottom:16px;
+    position: relative;
+    transform:translate(-35px);
+}
+.brand-header h2{
+    margin:0;
+    font-size:34px;
+    letter-spacing:2px;
+    font-weight:800;
+    color:#1c1c1c;
+
+    transform: translateY(-60px);
+}
+.brand-logo{
+    width:120px;
+    height:auto;
+    transform: translateY(-60px);
+    
+}
+
+.brand-header h2{
+    margin:0;
+    font-size:24px;
+    letter-spacing:2px;
+    font-weight:700;
+    color:rgb(66, 67, 66);
+    position:absolute;
+    margin-left: 90px;
+    margin-top: 20px;
+}
+
+.brand-text p{
+    margin:0;
+    color:#555;
+    line-height:1.8;
+    font-size:15px;
+    max-width:620px;
+    transform: translateY(-100px);/*posizyonu footer genişliğinden bağımsız yarladık*/
+}
+
+/* SAĞ */
+
+.footer-links{
+    flex:1;
+
+    display:flex;
+    justify-content:space-between;
+    gap:45px;
+    flex-wrap:wrap;
+}
+
+.footer-column{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.footer-column h3{
+    margin:0 0 10px;
+    font-size:16px;
+    color:#1c1c1c;
+}
+
+.footer-column a{
+    text-decoration:none;
+    color:#666;
+    font-size:14px;
+    transition:0.25s ease;
+}
+
+.footer-column a:hover{
+    color:#2f7d36;
+    transform:translateX(4px);
+}
+
+/* SOSYAL */
+
+.social-icons{
+    display:flex;
+    gap:16px;
+    margin-top:22px;
+    transform: translateY(-100px);
+   
+}
+
+.social-icons a{
+    color:#4a6f4d;
+    font-size:18px;
+    transition:0.25s ease;
+}
+
+.social-icons a:hover{
+    color:orange;
+    transform:translateY(-3px);
+}
+
+/* ALT */
+
+.footer-bottom{
+    max-width:1200px;
+    margin:45px auto 0;
+    padding-top:22px;
+
+    border-top:1px solid rgba(0,0,0,0.08);
+
+    text-align:center;
+    font-size:12px;
+    color:#777;
+}
+
+.system_title{
+    margin-top:10px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+
+    font-size:12px;
+    letter-spacing:1px;
+    color:#999;
+}
+
+.system_title .dot{
+    width:4px;
+    height:4px;
+    background:#555;
+    border-radius:50%;
+}
+
+.github-link{
+    color:#4a6f4d;
+    text-decoration:none;
+    transition:0.25s ease;
+}
+
+.github-link:hover{
+    color:#125aa0;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+    .main {
+        flex-direction: column;
+        padding: 15px;
+        padding-top: 90px;
+    }
+
+    .left {
+        position: relative;
+        top: 0;
+    }
+
+    .card {
+        flex-direction: column;
+    }
+
+    .card img {
+        width: 100%;
+        height: 180px;
+    }
+
+    .footer-container{
+        flex-direction:column;
+    }
+
+    .footer-links{
+        gap:30px;
+    }
+
+    .brand-header h2{
+        font-size:28px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+    <a href="#" class="nav_yazi">KEYDER</a>
+    <span class="nav_span_yazi">Etkinlik Takvim</span>
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+    <!-- SOL -->
+
+    <div class="left">
+
+        <h3>Etkinlik Oluştur</h3>
+
+        <form id="appointmentForm">
+
+            <select id="eventType">
+                <option value="">Seç</option>
+                <option>Düğün</option>
+                <option>Sünnet</option>
+                <option>Nişan</option>
+                <option>Yemek Daveti</option>
+                <option>Doğum Günü</option>
+            </select>
+
+            <div id="weddingFields" style="display:none;">
+                <input type="text" id="bride" placeholder="Gelin">
+                <input type="text" id="groom" placeholder="Damat">
+            </div>
+
+            <input type="text" id="title" placeholder="Ceylan & Aslan Ailesi">
+
+            <input type="date" id="date">
+
+            <textarea id="description" placeholder="Açıklama"></textarea>
+
+            <input type="file" id="imageInput">
+
+            <input type="password" id="eventPassword" placeholder="Şifre">
+
+            <button type="submit">Oluştur</button>
+
+        </form>
+
+    </div>
+
+    <!-- SAĞ -->
+
+    <div class="right">
+
+        <h3 id="sag">Etkinlikler</h3>
+
+        <select id="filterType">
+            <option value="">Tümü</option>
+            <option>Düğün</option>
+            <option>Sünnet</option>
+            <option>Nişan</option>
+            <option>Yemek Daveti</option>
+            <option>Doğum Günü</option>
+        </select>
+
+        <br><br>
+
+        <div id="list"></div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- SOL -->
+
+        <div class="footer-brand">
+
+            <div class="brand-header">
+
+                <img src="./images/s.png"alt="KEYDER Logo"class="brand-logo">
+
+                <h2>KEYDER</h2>
+
+            </div>
+
+            <div class="brand-text">
+
+                <p>
+                    Kemer Mahallesi Eğitim Kültür Yardımlaşma ve Dayanışma Derneği;
+                    eğitim, kültür ve sosyal dayanışma alanlarında faaliyet göstererek
+                    toplumsal birlikteliği güçlendirmeyi ve ihtiyaç sahibi bireylere
+                    destek olmayı amaçlayan bir sivil toplum kuruluşudur.
+                </p>
+
+                <div class="social-icons">
+
+                    <a href="#">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+
+                    <a href="https://www.facebook.com/share/18SysYDcLb/">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+
+                    <a href="https://www.instagram.com/keyder42?igsh=MWZleWM1N2FldTh1Nw==">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SAĞ -->
+
+        <div class="footer-links">
+
+            <div class="footer-column">
+
+                <h3>Kurumsal</h3>
+
+                <a href="#">Yönetim Kurulu</a>
+                <a href="#">Tüzük</a>
+                <a href="#">İletişim</a>
+                <a href="#">Destek</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Hizmetlerimiz</h3>
+
+                <a href="#">Eğitim Faaliyetleri</a>
+                <a href="#">Kültürel Etkinlikler</a>
+                <a href="#">Yardım Faaliyetleri</a>
+                <a href="#">Projeler</a>
+                <a href="#">Duyurular</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>İletişim</h3>
+
+                <a href="#">Denizli / Türkiye</a>
+                <a href="#">info@keyder.org</a>
+                <a href="#">+90 555 555 55 55</a>
+                <a href="#">09:00 - 22:00</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ALT -->
+
+    <div class="footer-bottom">
+
+        © 2026 KEYDER | Tüm hakları saklıdır
+
+        <div class="system_title">
+
+            SYSTEM ARCHITECTURE
+
+            <span class="dot"></span>
+
+            <a class="github-link"
+               href="https://github.com/CsardCoding"
+               target="_blank">
+
+               CsardCoding (GitHub)
+
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<script type="module" src="app.js"></script>
+
+<script>
+
+document.getElementById("eventType").addEventListener("change", function () {
+
+    document.getElementById("weddingFields").style.display =
+        this.value === "Düğün" ? "block" : "none";
+
+});
+
+</script>
+
+</body>
+</html>
